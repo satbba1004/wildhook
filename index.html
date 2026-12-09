@@ -3,6 +3,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>상품 찾기</title>
 <meta name="theme-color" content="#0E7A3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="정민이샵"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="정민이샵 매장 상품을 QR 없이 바로 찾아보세요. 상품명·초성으로 검색하면 가격·재고·진열 위치를 볼 수 있어요.">
+<link rel="canonical" href="https://wildhook.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="정민이샵">
+<meta property="og:title" content="정민이샵 — 매장 상품 찾기 (가격·재고)">
+<meta property="og:description" content="정민이샵 매장 상품을 QR 없이 바로 찾아보세요. 상품명·초성으로 검색하면 가격·재고·진열 위치를 볼 수 있어요.">
+<meta property="og:url" content="https://wildhook.pages.dev/">
+<meta property="og:image" content="https://wildhook.pages.dev/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
 <style>
 :root{--b:#2563eb;--t:#1f2933;--m:#6b7785;--l:#e5e7eb;--bg:#f6f7f9;--r:#c62828;--g:#2e7d32}
 *{box-sizing:border-box}html{font-size:15px}html.big{font-size:18.5px}
@@ -58,9 +69,13 @@ li.g{background:#fff;border:1px solid var(--l);border-radius:12px;margin:8px 0;o
 .qt{display:flex;align-items:center;gap:6px}.qt button{width:30px;height:30px;border:1px solid #cbd2d9;background:#fff;border-radius:6px;font-size:1rem}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin:12px 0}
 #qrbox{text-align:center}#qrbox img,#qrbox canvas{width:78vw;max-width:340px;height:auto;image-rendering:pixelated}
-#totop{position:fixed;right:12px;bottom:16px;z-index:8;display:none;padding:9px 14px;border-radius:20px;border:0;background:#1f2933;color:#fff;font-weight:700;font-size:.85rem;opacity:.88;box-shadow:0 3px 10px rgba(0,0,0,.22)}.links a.gr{background:#03C75A;color:#fff;border-color:#03C75A;font-weight:700}.links a.gr2{background:#fff;color:#03a94d;border:2px solid #03C75A;font-weight:700}</style></head><body>
+#totop{position:fixed;right:12px;bottom:16px;z-index:8;display:none;padding:9px 14px;border-radius:20px;border:0;background:#1f2933;color:#fff;font-weight:700;font-size:.85rem;opacity:.88;box-shadow:0 3px 10px rgba(0,0,0,.22)}.links a.gr{background:#03C75A;color:#fff;border-color:#03C75A;font-weight:700}.links a.gr2{background:#fff;color:#03a94d;border:2px solid #03C75A;font-weight:700}
+h1 #shr{margin-left:auto;align-self:center;border:1px solid var(--b);background:#fff;color:var(--b);border-radius:16px;padding:4px 11px;font-size:.83rem;font-weight:700;white-space:nowrap}
+.prsw{padding:9px 14px 2px}.prsh{border:1px solid var(--b);background:#fff;color:var(--b);border-radius:8px;padding:5px 11px;font-size:.83rem;font-weight:700}
+.share-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(10px);background:rgba(31,41,51,.94);color:#fff;font-size:.9rem;font-weight:700;padding:11px 18px;border-radius:22px;z-index:40;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.share-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}#faqb{position:fixed;right:12px;bottom:64px;z-index:9;border:0;border-radius:22px;background:#2563eb;color:#fff;font-weight:800;font-size:.85rem;padding:10px 14px;box-shadow:0 3px 10px rgba(0,0,0,.25)}#faqp{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;background:rgba(0,0,0,.4)}#faqp .fp{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;background:#fff;border-radius:16px 16px 0 0;padding:14px 16px 18px;max-height:80vh;overflow:auto}#faqp .fq{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#faqp .fq button{border:1px solid #2563eb;background:#fff;color:#2563eb;border-radius:16px;padding:7px 12px;font-weight:700;font-size:.88rem}#faqp .fa{background:#f3f6fb;border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.55;font-size:.92rem;white-space:normal;word-break:break-all}#faqp .fi{display:flex;gap:6px;margin-top:8px}#faqp .fi input{flex:1;font-size:16px;padding:9px;border:1px solid #cbd2d9;border-radius:8px}#faqp .fi button{border:0;background:#2563eb;color:#fff;border-radius:8px;padding:0 14px;font-weight:700}</style></head><body>
 <div id="bn"></div>
-<header><h1><span id="store">상품 찾기</span><span id="open"></span></h1><div class="info" id="info"></div><div class="links" id="links"></div></header>
+<header><h1><span id="store">상품 찾기</span><span id="open"></span><button id="shr" aria-label="공유">🔗 공유</button></h1><div class="info" id="info"></div><div class="links" id="links"></div></header>
 <div id="a2hs" style="display:none;align-items:center;gap:8px;padding:8px 16px;background:#0E7A3E;color:#fff;font-size:.88rem"><span style="flex:1">📲 정민이샵을(를) 홈 화면에 추가하면 앱처럼 열려요</span><button id="a2go" style="background:#fff;color:#0E7A3E;border:0;border-radius:14px;padding:5px 12px;font-weight:700">추가</button><button id="a2x" style="background:transparent;color:#fff;border:0;font-size:1.1rem">✕</button></div>
 <div class="notice" id="notice" style="display:none"></div>
 <div class="rec" id="rec" style="display:none"></div>
@@ -99,6 +114,7 @@ function head(d){ST=d.st||{};ZN=d.zn||{};$("store").textContent=ST.n||"상품 �
  if(ST.wx)l.push('<a target="_blank" rel="noopener" href="'+esc(ST.wx)+'">☀️ 날씨</a>');
  l.push('<button id="big">가 글자 크게</button>');$("links").innerHTML=l.join("");
  $("big").onclick=function(){var r=document.documentElement;r.classList.toggle("big");this.textContent=r.classList.contains("big")?"가 글자 작게":"가 글자 크게"};
+ $("shr").onclick=function(){shareStore()};
  if(ST.nt){$("notice").textContent="📢 "+ST.nt;$("notice").style.display="block"}
  var rc=ST.rc||[],rb=$("rec");if(rc.length){var rh=[];for(var ri=0;ri<rc.length;ri++){var x=rc[ri],im=x[1]?'<img alt="" src="img/'+x[1]+'_t.webp" onerror="this.onerror=null;this.src=\'img/'+x[1]+'.webp\'">':'<div class="ph"></div>',inner=im+'<span>'+esc(x[0])+'</span>';
   rh.push('<div class="ri go" data-q="'+esc(x[3]||x[0])+'">'+inner+'</div>')}rb.innerHTML='<div class="tt">🆕 새로 들어왔어요</div><div class="rr">'+rh.join("")+'</div>';rb.style.display="block"}else{rb.style.display="none"}
@@ -141,7 +157,8 @@ function toggle(li,g){var ex=li.querySelector(".opts");if(ex){li.removeChild(ex)
  for(var j=0;j<g.o.length;j++){var o=g.o[j],pr=pp(o);
   h.push('<div class="op" data-j="'+j+'"><div class="oh"><div><div class="on">'+esc(o[0]||g.n)+(o[4]&&!one?' <span class="ph">사진 ▾</span>':'')+'</div><div class="sub">'+esc(o[3]||"위치는 직원에게 문의")+(o[6]?'<span class="wh">창고 보관</span>':'')+'</div></div><div class="rt"><div class="pr">'+(o[5]!=null&&o[1]!=null?'<span class="was">'+won(o[1])+'</span>':'')+(pr!=null?won(pr):"가격 문의")+'</div>'+(o[8]?'<div class="sub" style="color:#b45309;font-weight:700">이벤트 · 1인 하루 '+o[8]+'개</div>':'')+'<div class="st'+(o[2]<=0&&!ST.ns?" so":"")+'">'+stk(o[2])+'</div>'+((o[2]>0||ST.ns)&&pr!=null&&o[7]!=null?'<button class="add">담기</button>':'')+'</div></div>'+(o[4]&&one?'<img alt="" src="img/'+o[4]+'.webp">':'')+'</div>')}
  if(g.l&&ST.s)h.push('<a class="ss" href="'+esc(ST.s.replace(/\/$/,""))+'/products/'+esc(g.l)+'" target="_blank" rel="noopener">📄 상세설명 보기 ›</a>');
- h.push(rsHtml(g));d.innerHTML=h.join("");li.appendChild(d);rsBind(d);
+ h.push('<div class="prsw"><button class="prsh" data-n="'+esc(g.n)+'" aria-label="이 상품 공유">🔗 이 상품 공유</button></div>');h.push(rsHtml(g));d.innerHTML=h.join("");li.appendChild(d);rsBind(d);
+ var pb=d.querySelector(".prsh");if(pb)pb.onclick=function(e){e.stopPropagation();shareStore(this.getAttribute("data-n"))};
  var ops=d.querySelectorAll(".op");for(var q=0;q<ops.length;q++)(function(op){var o=g.o[+op.getAttribute("data-j")];
   var ab=op.querySelector(".add");if(ab)ab.onclick=function(e){e.stopPropagation();addCart(g,o);ab.textContent="담았어요 ✓";setTimeout(function(){ab.textContent="담기"},1200)};
   if(!o[4]||one)return;op.onclick=function(){var x=op.querySelector("img"),ph=op.querySelector(".ph");if(x){op.removeChild(x);if(ph)ph.textContent="사진 ▾";return}
@@ -213,6 +230,16 @@ function rsBind(d){var b=d.querySelector(".rsgo");if(!b)return;var sm=d.querySel
   f.querySelector(".rsok").onclick=function(ev){ev.stopPropagation();var ph=f.querySelector(".rsph").value,m=f.querySelector(".rsmsg");if(!f.querySelector(".rsag").checked){m.textContent="동의에 체크해 주세요.";return}
    m.textContent="보내는 중…";fetch(ST.ru,{method:"POST",body:JSON.stringify({pid:b.getAttribute("data-k"),ph:ph,agree:1})}).then(function(r){return r.json()}).then(function(x){m.textContent=x.msg||(x.ok?"신청됐어요.":"신청하지 못했어요.")}).catch(function(){m.textContent="지금은 신청할 수 없어요. 매장에 문의해 주세요."})};
   f.onclick=function(ev){ev.stopPropagation()}}}
+/* ---------- 공유 (🔗) ---------- */
+function shareUrl(q){var p=[];if(SH)p.push("s="+encodeURIComponent(SH));var t=(q||((document.getElementById("q")||{}).value||"")).trim();if(t)p.push("q="+encodeURIComponent(t));return location.origin+location.pathname+(p.length?"?"+p.join("&"):"")}
+function shareToast(msg){var t=document.getElementById("shtoast");if(!t){t=document.createElement("div");t.id="shtoast";t.className="share-toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.className="share-toast on";clearTimeout(window.__sht);window.__sht=setTimeout(function(){t.className="share-toast"},2200)}
+function shareCopy(txt){function legacy(){return new Promise(function(res,rej){try{var a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var ok=document.execCommand("copy");document.body.removeChild(a);ok?res():rej()}catch(e){rej(e)}})}
+ if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(txt).catch(function(){return legacy()});return legacy()}
+function shareStore(q){var nm=ST.n||"매장",title=q||(nm+" 상품 찾기"),text=q?(nm+" · "+q+" — 가격·재고·진열 위치를 확인해 보세요"):(nm+" — 매장 상품·가격·재고를 QR 없이 바로 찾아보세요"),url=shareUrl(q);
+ function copy(){shareCopy(url).then(function(){shareToast("링크가 복사됐어요!")},function(){shareToast("주소창의 주소를 복사해 주세요")})}
+ if(navigator.share){try{navigator.share({title:title,text:text,url:url}).catch(function(e){if(!e||e.name!=="AbortError")copy()});return}catch(e){}}
+ copy()}
+var _q0=P.get("q");if(_q0)$("q").value=_q0;
 /* ---------- 시작 ---------- */
 (SH?get("data/s/"+encodeURIComponent(SH)+".json").then(function(d){SHD=d;head(d);if(P.get("v")==="all")mode="all";history.replaceState({m:mode},"");show()}).catch(function(){SH="";mode="all";return needAll().then(function(d){head(d);show()})})
  :needAll().then(function(d){head(d);show()})).catch(function(){$("list").innerHTML='<li class="empty">상품 목록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.</li>'});
@@ -223,4 +250,21 @@ cartBar();
 b.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
 function upd(){b.style.display=window.pageYOffset>600?"block":"none";var c=document.getElementById("cartbar");b.style.bottom=(c&&c.style.display==="flex"?(c.offsetHeight+12):16)+"px"}
 window.addEventListener("scroll",upd,{passive:true});setInterval(upd,600)})();
+
+/* 💬 매장 안내 (BUILD 347) */
+/* (BUILD 347) 💬 매장 안내 — 외부 AI 없이, 사장님이 적어 둔 안내 글만 그대로 보여 줍니다 */
+(function(){var b=document.createElement("button");b.id="faqb";b.textContent="💬 매장 안내";b.style.display="none";document.body.appendChild(b);
+var p=document.createElement("div");p.id="faqp";p.innerHTML='<div class="fp"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:1.05rem">💬 매장 안내</b><button id="faqx" style="border:1px solid #cbd2d9;background:#fff;border-radius:8px;padding:6px 10px">닫기</button></div><div class="fq" id="faql"></div><div class="fi"><input id="faqi" placeholder="궁금한 것을 적어 보세요 (예: 환불, 배송)"><button id="faqg">확인</button></div><div class="fa" id="faqa" style="display:none"></div></div>';document.body.appendChild(p);
+function fx(){return(typeof ST==="object"&&ST.fq)||[]}
+function fe(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lk(s){return fe(s).replace(/(https?:\/\/[^\s<]+)/g,'<a target="_blank" rel="noopener" href="$1" style="color:#2563eb">$1</a>').replace(/\n/g,"<br>")}
+function show(t){var a=document.getElementById("faqa");a.innerHTML=lk(t);a.style.display="block"}
+function miss(){var t="적어 두신 안내에서 찾지 못했어요. 매장에 직접 문의해 주세요.";if(typeof ST==="object"){if(ST.p)t+="\n전화: "+ST.p;if(ST.tk)t+="\n톡톡: "+ST.tk}show(t)}
+function ask(q){q=(q||"").toLowerCase().replace(/\s+/g,"");if(!q)return;var f=fx();for(var i=0;i<f.length;i++){var k=f[i][2]||[];for(var j=0;j<k.length;j++){if(q.indexOf(k[j])>=0){show(f[i][1]);return}}if(q.indexOf(f[i][0].replace(/\s+/g,""))>=0){show(f[i][1]);return}}miss()}
+function draw(){var f=fx(),l=document.getElementById("faql");l.innerHTML="";f.forEach(function(x){var e=document.createElement("button");e.textContent=x[0];e.onclick=function(){show(x[1])};l.appendChild(e)})}
+b.onclick=function(){draw();document.getElementById("faqa").style.display="none";p.style.display="block"};
+document.getElementById("faqx").onclick=function(){p.style.display="none"};p.onclick=function(e){if(e.target===p)p.style.display="none"};
+document.getElementById("faqg").onclick=function(){ask(document.getElementById("faqi").value)};document.getElementById("faqi").addEventListener("keydown",function(e){if(e.key==="Enter")ask(this.value)});
+setInterval(function(){b.style.display=fx().length?"block":"none";var c=document.getElementById("cartbar");b.style.bottom=(c&&c.style.display==="flex"?(c.offsetHeight+64):64)+"px"},500)})();
+
 </script></body></html>
