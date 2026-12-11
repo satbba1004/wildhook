@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "gptaku-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "fivetaku/gptaku_plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "sangse@gptaku-plugins": true
+  }
+}
