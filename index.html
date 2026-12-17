@@ -186,7 +186,9 @@ function qmHtml(){var it=[['tide','물때',ST.ti],['map','지도',ST.m||("https:
 function qmSync(){}
 function scrollToList(){var tp=$("list").getBoundingClientRect().top+window.pageYOffset-document.querySelector(".top").offsetHeight-6;window.scrollTo({top:Math.max(0,tp),behavior:"smooth"})}
 /* (BUILD 382) 신상 보기·전체보기·[전체] 메뉴: 검색어를 비우고 해당 모음으로 */
-function goBrowse(c){var run=function(){chip=c||"";$("q").value="";show();setTimeout(scrollToList,250)};
+/* (BUILD 426) 배너 필터(PF)가 남아 있으면 [전체보기]·뒤로가기 뒤에도 배너 상품만 보이던 문제: 전체보기·쉘프로 돌아갈 때 PF 를 비움 */
+function pfReset(){try{if(typeof PF!=="undefined"&&PF){PF=null;if(typeof pfChip==="function")pfChip()}}catch(e){}}
+function goBrowse(c){pfReset();var run=function(){chip=c||"";$("q").value="";show();setTimeout(scrollToList,250)};
  if(SH&&mode==="shelf"){mode="all";history.pushState({m:"all"},"",location.pathname+"?s="+encodeURIComponent(SH)+"&v=all")}
  needAll().then(function(d){if(c==="new"&&!(d.nw&&d.nw.length))c="";run()}).catch(run)}
 function openNotice(){var p=$("sheetp"),h=['<div class="ih"><b style="font-size:1.15rem">📢 공지</b><button class="btn" id="cx" type="button">닫기</button></div>'];
@@ -238,10 +240,10 @@ var PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10
 function render(groups,title){
  $("title").textContent=title;var sw=$("sw");sw.innerHTML="";
  if(SH){var b=document.createElement("button");b.className="btn";
-  if(mode==="shelf"){b.textContent="매장 상품 전체보기";b.onclick=function(){go("all")}}
+  if(mode==="shelf"){b.textContent="매장 상품 전체보기";b.onclick=function(){pfReset();go("all")}}
   else{b.textContent=zn(SH)+" 상품으로 돌아가기";b.className="btn fill";b.onclick=function(){$("q").value="";chip="";go("shelf")}}
   sw.appendChild(b)}
- if(mode==="all"&&($("q").value.trim()||chip)){var b3=document.createElement("button");b3.className="btn fill";b3.textContent="← 매장 상품 전체보기";b3.onclick=function(){$("q").value="";chip="";show();window.scrollTo(0,0)};sw.appendChild(b3)}
+ if(mode==="all"&&($("q").value.trim()||chip)){var b3=document.createElement("button");b3.className="btn fill";b3.textContent="← 매장 상품 전체보기";b3.onclick=function(){$("q").value="";chip="";pfReset();show();window.scrollTo(0,0)};sw.appendChild(b3)}
  var vb=$("vw").children;for(var vi=0;vi<vb.length;vi++)vb[vi].className=vb[vi].getAttribute("data-v")===VIEW?"on":"";
  qbtn();chips();var ul=$("list");ul.className=VIEW==="card"?"cv":"lv";if(!groups.length){ul.innerHTML='<li class="empty">찾는 상품이 없어요. 직원에게 문의해 주세요.</li>';return}
  if(!ST.ns)groups=groups.map(function(g,ix){var tt=0;for(var j=0;j<g.o.length;j++)tt+=Math.max(0,g.o[j][2]);return[g,tt<=0?1:0,ix]}).sort(function(a,b){return a[1]-b[1]||a[2]-b[2]}).map(function(x){return x[0]});   /* (BUILD 409) 품절은 아래로 */
@@ -289,7 +291,7 @@ function show(){var q=$("q").value.trim();
   else if(chip[0]==="c"&&d.col&&d.col[+chip.slice(1)]){var c=d.col[+chip.slice(1)];render(pick(d,c[1]),c[0])}
   else{chip="";render(d.g,"매장 전체 상품 "+d.g.length+"개")}})}
 function go(m,nopush){mode=m;if(!nopush&&SH)history.pushState({m:m},"",location.pathname+"?s="+encodeURIComponent(SH)+(m==="all"?"&v=all":""));show();window.scrollTo(0,0)}
-window.onpopstate=function(e){mode=(e.state&&e.state.m)||(P.get("v")==="all"?"all":(SH?"shelf":"all"));if(mode==="shelf")$("q").value="";if($("sheet").style.display==="block"){$("sheet").style.display="none"}show()};
+window.onpopstate=function(e){mode=(e.state&&e.state.m)||(P.get("v")==="all"?"all":(SH?"shelf":"all"));if(mode==="shelf"){$("q").value="";pfReset()}if($("sheet").style.display==="block"){$("sheet").style.display="none"}show()};
 $("qclr").onclick=function(){if(!$("q").value.trim()&&!chip){$("q").focus();return}$("q").value="";chip="";show();window.scrollTo(0,0)};var vws=$("vw").children;for(var vwi=0;vwi<vws.length;vwi++)vws[vwi].onclick=function(){setView(this.getAttribute("data-v"))};
 var tmr;$("q").oninput=function(){qbtn();clearTimeout(tmr);if(PF){PF=null;pfChip()}tmr=setTimeout(function(){if(SH&&mode==="shelf"&&$("q").value.trim()){mode="all";history.pushState({m:"all"},"",location.pathname+"?s="+encodeURIComponent(SH)+"&v=all")}show()},180)};
 /* ---------- 장바구니 (폰에 30일 동안 보관) ---------- */
