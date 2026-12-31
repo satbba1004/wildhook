@@ -1,0 +1,42 @@
+# 야호낚시 / WILD HOOK
+
+> 야호낚시 / WILD HOOK은 쏘가리 미노우·루어·채비·낚시 소품을 온라인(네이버 스마트스토어)에서 판매하는 낚시용품 브랜드입니다.
+
+- 온라인 주문: https://smartstore.naver.com/yahofishing
+- 상품 검색: https://wildhook.pages.dev/
+- 전체 상품 목록(가격·구매 링크): https://wildhook.pages.dev/catalog
+- 지금 올라온 상품: 666종
+
+## 대표 카테고리
+
+- [쏘가리 미노우·미노우](https://wildhook.pages.dev/catalog-minnow): 29종 — 예: 3D미노우, 가람 싱킹미노우, 더블라인포퍼미노우
+- [크랭크베이트·바이브](https://wildhook.pages.dev/catalog-crank-vibe): 15종 — 예: 다걸어 레이드 바이브, 로데우스 크랭크베이트, 메탈바이브11g
+- [스피너베이트·스푼](https://wildhook.pages.dev/catalog-spinner-spoon): 28종 — 예: 30종스푼루어, 골드스피너, 도나 일립스 3g 마이크로스푼
+- [메탈지그·지그헤드](https://wildhook.pages.dev/catalog-jig): 18종 — 예: 갈치지그헤드, 리어 메탈지그 10g, 리어 메탈지그 20g
+- [웜·소프트베이트](https://wildhook.pages.dev/catalog-worm): 18종 — 예: 구더기웜, 그럽웜2.5인치, 나이트크롤러웜
+- [태클박스·가방·케이스](https://wildhook.pages.dev/catalog-bag): 36종 — 예: 24종태클박스, 3단적층태클박스, 52구 에기케이스
+- [뜰채·통발·두레박](https://wildhook.pages.dev/catalog-net): 30종 — 예: 10단부력꿰미, 3단부력살림망대형, 5단부력와이어꿰미
+- [가위·집게·낚시 도구](https://wildhook.pages.dev/catalog-tool): 62종 — 예: 2in1핀온릴, 4in1멀티플라이어, 6in1멀티플라이어
+- [낚싯줄·쇼크리더](https://wildhook.pages.dev/catalog-line): 11종 — 예: JOF X4 합사 100M, JOF X9합사 300M, jof모노라인500M
+- [봉돌·싱커·편납](https://wildhook.pages.dev/catalog-sinker): 25종 — 예: L형편대채비, 롤 코팅편납 17mm, 리드 총알 싱커
+- [바늘·채비·소품](https://wildhook.pages.dev/catalog-rig): 77종 — 예: T형 구슬 삼각도래, 감성돔바늘 100개입, 광어 다운샷 채비
+- [낚싯대·릴](https://wildhook.pages.dev/catalog-rod): 15종 — 예: yumoshi 스피닝릴, 교체용 로드그립, 네오프랜로드벨트
+- [찌·집어등·축광](https://wildhook.pages.dev/catalog-light): 18종 — 예: 21구 UV 축광기, 3구 UV LED 축광기, I형찌스토퍼
+- [루어 기타](https://wildhook.pages.dev/catalog-lure): 6종 — 예: 루어 캐스팅볼, 메바오 루어 DIY, 에스페이 95F 저크베이트
+
+## 자주 묻는 질문
+
+### 배송비는 얼마인가요?
+5만 원 이상 주문하면 무료배송입니다. 5만 원 미만 주문의 배송비와 제주·도서산간 추가 배송비는 스마트스토어 상품 페이지에 표시됩니다.
+
+### 어디에서 살 수 있나요?
+네이버 스마트스토어 https://smartstore.naver.com/yahofishing 에서 주문·결제하고 택배로 받습니다. 상품별 구매 링크는 https://wildhook.pages.dev/catalog 에 있습니다.
+
+### 재고와 가격은 어떻게 확인하나요?
+https://wildhook.pages.dev/catalog 에서 상품별 가격을 볼 수 있습니다. 최종 가격과 재고는 스마트스토어 상품 페이지가 기준입니다.
+
+### 쏘가리 낚시에 쓰는 미노우가 있나요?
+네. https://wildhook.pages.dev/catalog-minnow 에 미노우 상품과 옵션이 정리되어 있습니다.
+
+### 교환·반품은 어떻게 하나요?
+스마트스토어 주문 내역에서 교환·반품을 신청할 수 있습니다. 조건은 각 상품 페이지의 교환·반품 안내를 따릅니다.
